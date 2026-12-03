@@ -1,4 +1,5 @@
 import math
+import random
 
 
 def cacheBuilder(sets):
@@ -41,7 +42,8 @@ while True:
     print("Options")
     print("1. Enter word address")
     print("2. Clear the cache")
-    print("3. Exit")
+    print("3. Run random simulation")
+    print("4. Exit")
     choice = input("Choice: ")
 
     if choice == "1":
@@ -78,10 +80,47 @@ while True:
         history.clear()
         print("Cache cleared!")
 
-    # Leave the loop
+    # Part 4
     elif choice == "3":
-        break
+        numAccesses = int(input("Number of memory accesses to simulate: "))
+        maxAddress = int(input("Maximum word address: "))
 
+        # Reset everything
+        cache = cacheBuilder(numSets)
+        history.clear()
+        hits = 0
+        misses = 0
+
+        # Loop through input numAccesses
+        for i in range(numAccesses):
+            wordAddress = random.randint(0, maxAddress)
+            # Calculate the block and set of the word
+            blockAddress = wordAddress // numWords
+            setAddress = blockAddress % numSets
+
+            #hit or miss logic
+            if blockAddress in cache[setAddress]:
+                hits += 1
+            else:
+                misses += 1
+                if len(cache[setAddress]) >= ways:
+                    cache[setAddress].pop(0)
+                cache[setAddress].append(blockAddress)
+
+        # Calculate hit and miss rates
+        hitRate = (hits / numAccesses) * 100
+        missRate = (misses / numAccesses) * 100
+
+        print("Simulation Results:")
+        print("Total Accesses = " + str(numAccesses))
+        print("Hits = " + str(hits))
+        print("Misses = " + str(misses))
+        print("Hit Rate = " + str(hitRate) + "%")
+        print("Miss Rate = " + str(missRate) + "%")
+
+    # Leave the loop
+    elif choice == "4":
+        break
 
 
 
